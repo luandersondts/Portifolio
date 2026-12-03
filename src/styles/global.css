@@ -52,7 +52,7 @@ p { margin: 0; }
 .h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); font-weight: 700; }
 .lead { color: var(--muted); font-size: 1.125rem; max-width: 60ch; }
 .sec-head { display: grid; gap: 16px; margin-bottom: clamp(36px, 5vw, 56px); }
-.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad-text { color: var(--teal); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -60,8 +60,8 @@ p { margin: 0; }
   padding: 16px 24px; border-radius: 999px; transition: transform .2s ease, box-shadow .2s ease, background .2s;
 }
 .btn svg { width: 20px; height: 20px; flex: none; }
-.btn-primary { background: var(--grad); color: #04130F; box-shadow: 0 10px 30px -10px rgba(25, 211, 197, .55); }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -10px rgba(182, 242, 74, .55); }
+.btn-primary { background: var(--teal); color: #04130F; }
+.btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .btn-ghost { background: var(--surface); color: var(--fg); border: 1px solid var(--line); }
 .btn-ghost:hover { background: var(--surface-strong); }
 
