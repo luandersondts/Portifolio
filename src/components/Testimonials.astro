@@ -1,0 +1,27 @@
+---
+import { testimonials } from "../data/site";
+---
+{testimonials.length > 0 && (
+  <section class="section" aria-labelledby="dep-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Depoimentos</span>
+        <h2 id="dep-title" class="h2">Quem já tem site comigo</h2>
+      </div>
+      <div class="grid">
+        {testimonials.map((t) => (
+          <figure class="glass t">
+            <blockquote>“{t.text}”</blockquote>
+            <figcaption><b>{t.name}</b><span>{t.business}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+  .t { margin: 0; padding: 28px; display: grid; gap: 18px; }
+  blockquote { margin: 0; font-size: 1.05rem; }
+  figcaption { display: grid; gap: 2px; } figcaption span { color: var(--muted); font-size: .9rem; }
+</style>

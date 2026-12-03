@@ -1,0 +1,44 @@
+---
+import Icon from "./Icon.astro";
+import { site, waLink, instagramLink } from "../data/site";
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="container inner">
+    <div class="brand">
+      <a href="/" class="logo"><span class="mark" aria-hidden="true">L</span>{site.name}<span class="dot"> Dantas</span></a>
+      <p>Sites, cardápios digitais, landing pages e automações para negócios de todo o Brasil.</p>
+    </div>
+    <nav class="links" aria-label="Rodapé">
+      <a href="/#servicos">Serviços</a>
+      <a href="/#projetos">Projetos</a>
+      <a href="/#faq">Dúvidas</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+    <div class="social">
+      <a href={waLink()} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="whatsapp" /></a>
+      <a href={instagramLink} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a>
+      <a href={`mailto:${site.email}`} aria-label="E-mail"><Icon name="mail" /></a>
+    </div>
+  </div>
+  <div class="container legal">
+    <span>© {year} {site.name}. Todos os direitos reservados.</span>
+    <span>{site.city}-{site.region} · Brasil</span>
+  </div>
+</footer>
+<style>
+  .ftr { border-top: 1px solid var(--line); padding-block: 48px calc(28px + env(safe-area-inset-bottom, 0px)); background: var(--bg-2); }
+  .inner { display: grid; grid-template-columns: minmax(0, 1.4fr) auto auto; gap: 32px; align-items: start; }
+  .brand { display: grid; gap: 12px; max-width: 42ch; }
+  .brand p { color: var(--muted); font-size: .94rem; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 1.1rem/1 var(--f-display); }
+  .mark { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--grad); color: #04130F; }
+  .dot { color: var(--muted); font-weight: 500; }
+  .links { display: grid; gap: 10px; }
+  .links a { color: var(--muted); text-decoration: none; } .links a:hover { color: var(--fg); }
+  .social { display: flex; gap: 10px; }
+  .social a { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--fg); transition: background .2s; }
+  .social a:hover { background: var(--surface-strong); }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+  @media (max-width: 760px) { .inner { grid-template-columns: 1fr; } .links { grid-auto-flow: column; justify-content: start; gap: 20px; } }
+</style>

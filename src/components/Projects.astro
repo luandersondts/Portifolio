@@ -1,0 +1,91 @@
+---
+import { getCollection } from "astro:content";
+import Icon from "./Icon.astro";
+const projects = (await getCollection("projetos")).sort((a, b) => a.data.order - b.data.order);
+const categories = [...new Set(projects.map((p) => p.data.category))];
+---
+<section id="projetos" class="section alt" aria-labelledby="projetos-title">
+  <div class="container">
+    <div class="sec-head head-row">
+      <div class="sec-head-text">
+        <span class="eyebrow">Projetos</span>
+        <h2 id="projetos-title" class="h2">Trabalhos recentes</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar projetos">
+        <button type="button" class="f active" data-filter="all" aria-pressed="true">Todos</button>
+        {categories.map((c) => <button type="button" class="f" data-filter={c} aria-pressed="false">{c}</button>)}
+      </div>
+    </div>
+    <div class="grid">
+      {projects.map((p) => (
+        <a class:list={["proj", { featured: p.data.featured }]} href={`/projetos/${p.id}/`} data-cat={p.data.category}>
+          <div class="thumb"><img src={p.data.cover} alt={`${p.data.title}: ${p.data.tagline}`} width="960" height="600" loading={p.data.featured ? "eager" : "lazy"} decoding="async" /></div>
+          <div class="info">
+            <div class="tags">
+              {p.data.featured && <span class="badge star">Em destaque</span>}
+              <span class="badge">{p.data.type}</span>
+            </div>
+            <h3>{p.data.title}</h3>
+            {p.data.client && <p class="client">{p.data.client}</p>}
+            <p>{p.data.summary}</p>
+            {p.data.featured && (
+              <ul class="hl">{p.data.highlights.slice(0, 3).map((h) => <li><Icon name="check" size={16} />{h}</li>)}</ul>
+            )}
+            <span class="see">Ver projeto <Icon name="arrow" size={18} /></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".filters .f");
+  const cards = document.querySelectorAll<HTMLElement>(".proj");
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    const f = b.dataset.filter;
+    buttons.forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+    cards.forEach((c) => { c.hidden = !(f === "all" || c.dataset.cat === f); });
+  }));
+</script>
+
+<style>
+  .alt { background: linear-gradient(180deg, transparent, var(--bg-2) 18%, var(--bg-2) 82%, transparent); }
+  .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
+  .sec-head-text { display: grid; gap: 16px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .f { font: 500 .88rem/1 var(--f-body); padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; transition: all .2s; }
+  .f:hover { color: var(--fg); }
+  .f.active { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .proj { text-decoration: none; display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); transition: transform .3s, border-color .3s; min-width: 0; }
+  .proj:hover { transform: translateY(-6px); border-color: rgba(182, 242, 74, .35); }
+  .thumb { aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-2); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .proj:hover .thumb img { transform: scale(1.04); }
+  .info { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge.star { background: rgba(182, 242, 74, .14); color: var(--lime); }
+  h3 { font-size: 1.3rem; font-weight: 600; }
+  .client { color: var(--teal) !important; font-size: .9rem !important; font-weight: 500; margin-top: -4px; }
+  .info p { color: var(--muted); font-size: .95rem; }
+  .see { display: inline-flex; align-items: center; gap: 6px; color: var(--lime); font: 600 .92rem/1 var(--f-display); margin-top: auto; padding-top: 6px; }
+
+  /* Projeto em destaque: largura total, imagem ao lado do texto */
+  .featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .featured .thumb { aspect-ratio: auto; min-height: 100%; }
+  .featured .thumb img { object-position: 78% 50%; }
+  .featured .info { padding: clamp(24px, 3.5vw, 44px); justify-content: center; gap: 14px; }
+  .featured h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+  .featured .info p { font-size: 1.02rem; }
+  .hl { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 8px; }
+  .hl li { display: flex; gap: 10px; align-items: flex-start; font-size: .94rem; }
+  .hl :global(svg) { color: var(--lime); flex: none; margin-top: 4px; }
+
+  @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
+    .featured { grid-template-columns: 1fr; }
+    .featured .thumb { aspect-ratio: 16 / 10; }
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+import "../styles/global.css";
+import { site, instagramLink } from "../data/site";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppFloat from "../components/WhatsAppFloat.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  jsonLd?: Record<string, unknown>[];
+}
+const { title = site.fullTitle, description = site.description, image = "/og.png", jsonLd = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+
+const baseLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: `${site.name} — Desenvolvimento Web`,
+  url: site.url,
+  image: ogImage,
+  email: site.email,
+  telephone: `+${site.whatsapp}`,
+  areaServed: "BR",
+  address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: site.region, addressCountry: "BR" },
+  sameAs: [instagramLink],
+  founder: { "@type": "Person", name: site.name, jobTitle: "Desenvolvedor Full Stack", url: site.url, sameAs: [instagramLink] },
+  knowsAbout: ["Landing pages", "Criação de sites", "Lojas virtuais", "Automação de WhatsApp", "SEO"],
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#071018" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" />
+
+    <script type="application/ld+json" set:html={JSON.stringify([baseLd, ...jsonLd])} />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <Header />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFloat />
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--lime); color: #04130F; padding: 10px 14px; border-radius: 8px; font-weight: 600; }
+  .skip:focus { left: 12px; }
+</style>

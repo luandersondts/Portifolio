@@ -1,0 +1,33 @@
+---
+import Icon from "./Icon.astro";
+import { waLink } from "../data/site";
+const included = ["Layout exclusivo, sem template pronto", "Funciona em celular, tablet e computador", "SEO técnico e Google Analytics", "Botão de WhatsApp e formulário", "Publicação no seu domínio com HTTPS", "30 dias de suporte após a entrega"];
+---
+<section id="orcamento" class="section" aria-labelledby="orc-title">
+  <div class="container">
+    <div class="box glass">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="left">
+        <span class="eyebrow">Investimento</span>
+        <h2 id="orc-title" class="h2">Valores sob consulta</h2>
+        <p class="lead">Cada negócio tem uma necessidade. Me conte o que você precisa e envio uma proposta com escopo, prazo e valor, sem compromisso.</p>
+        <a class="btn btn-primary" href={waLink("Olá, Luanderson! Quero receber uma proposta para o meu projeto.")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Receber proposta</a>
+      </div>
+      <div class="right">
+        <p class="inc-title">Todo projeto inclui</p>
+        <ul>{included.map((i) => <li><Icon name="check" size={18} />{i}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .box { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); padding: clamp(28px, 5vw, 64px); align-items: center; }
+  .glow { position: absolute; width: 520px; height: 520px; border-radius: 50%; background: var(--teal); filter: blur(120px); opacity: .18; left: -200px; bottom: -300px; pointer-events: none; }
+  .left { position: relative; display: grid; gap: 18px; justify-items: start; }
+  .right { position: relative; display: grid; gap: 16px; }
+  .inc-title { font: 600 .82rem/1 var(--f-display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  li { display: flex; gap: 12px; align-items: flex-start; }
+  li :global(svg) { color: var(--lime); flex: none; margin-top: 3px; }
+  @media (max-width: 860px) { .box { grid-template-columns: 1fr; } }
+</style>

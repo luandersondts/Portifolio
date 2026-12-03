@@ -1,0 +1,109 @@
+---
+import Icon from "./Icon.astro";
+import { site, waLink, instagramLink } from "../data/site";
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="aurora" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  </div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <div class="container inner">
+    <div class="copy">
+      <p id="ref-banner" class="ref" hidden>
+        <span class="ref-dot"></span>
+        <span>Você veio do site <b id="ref-name"></b>. Quer um assim para o seu negócio?</span>
+      </p>
+      <span class="eyebrow">Desenvolvedor web · {site.city}-{site.region}</span>
+      <h1 id="hero-title">Seu negócio online, <span class="grad-text">do jeito certo.</span></h1>
+      <p class="lead">Sou o {site.name}. Crio sites, cardápios digitais e landing pages que levam o cliente do Instagram direto para o seu WhatsApp, com o pedido pronto.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /> Pedir orçamento</a>
+        <a class="btn btn-ghost" href="#projetos">Ver projetos <Icon name="arrow" /></a>
+      </div>
+      <ul class="trust">
+        <li><Icon name="check" size={16} /> Atendimento direto comigo</li>
+        <li><Icon name="check" size={16} /> Sites rápidos e prontos para o Google</li>
+        <li><Icon name="check" size={16} /> Todo o Brasil</li>
+      </ul>
+    </div>
+
+    <div class="cards" aria-label="Serviços em destaque">
+      <a class="card glass c1" href="#servicos"><span class="k">Cardápio digital</span><b>Pedido no WhatsApp</b></a>
+      <a class="card glass c2" href="#servicos"><span class="k">Landing page</span><b>Pronta para anúncios</b></a>
+      <a class="card glass c3" href="#servicos"><span class="k">Sistemas</span><b>Automação sob medida</b></a>
+      <a class="card glass c4 insta" href={instagramLink} target="_blank" rel="noopener">
+        <Icon name="instagram" size={22} /><span>@{site.instagram}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Faixa para quem chega pelo selo "Desenvolvido por" no site de um cliente (?ref=nome-do-cliente)
+  const ref = new URLSearchParams(location.search).get("ref");
+  if (ref && /^[a-z0-9-]{2,60}$/i.test(ref)) {
+    const name = ref.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+    const el = document.getElementById("ref-banner");
+    const nm = document.getElementById("ref-name");
+    if (el && nm) { nm.textContent = name; el.hidden = false; }
+  }
+
+  // Luz da aurora segue o cursor devagar (desktop, sem movimento reduzido)
+  const aurora = document.querySelector<HTMLElement>(".aurora");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (aurora && !reduce && matchMedia("(pointer: fine)").matches) {
+    let tx = 0, ty = 0, x = 0, y = 0;
+    addEventListener("pointermove", (e) => {
+      tx = (e.clientX / innerWidth - 0.5) * 60;
+      ty = (e.clientY / innerHeight - 0.5) * 40;
+    }, { passive: true });
+    const tick = () => {
+      x += (tx - x) * 0.04; y += (ty - y) * 0.04;
+      aurora.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      requestAnimationFrame(tick);
+    };
+    tick();
+  }
+</script>
+
+<style>
+  .hero { position: relative; overflow: hidden; margin-top: -72px; padding-block: calc(72px + clamp(56px, 9vw, 120px)) clamp(72px, 9vw, 120px); }
+  .aurora { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(90px); }
+  .b1 { width: 620px; height: 620px; background: var(--teal); opacity: .42; right: -160px; top: -220px; animation: drift 18s ease-in-out infinite alternate; }
+  .b2 { width: 480px; height: 480px; background: var(--lime); opacity: .22; right: 18%; bottom: -260px; animation: drift 22s ease-in-out infinite alternate-reverse; }
+  .b3 { width: 380px; height: 380px; background: var(--coral); opacity: .18; left: -160px; top: 40%; animation: drift 26s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translate(60px, 40px) scale(1.08); } }
+  .grid-bg { position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 64px 64px; mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 70%); }
+
+  .inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 80px); align-items: center; }
+  .copy { display: grid; gap: 22px; justify-items: start; }
+  h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); font-weight: 700; letter-spacing: -0.035em; }
+  .lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .trust { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; color: var(--muted); font-size: .9rem; }
+  .trust li { display: inline-flex; align-items: center; gap: 6px; }
+  .trust :global(svg) { color: var(--lime); }
+
+  .ref { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: rgba(182, 242, 74, .1); border: 1px solid rgba(182, 242, 74, .3); font-size: .92rem; }
+  .ref-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); flex: none; box-shadow: 0 0 0 4px rgba(182,242,74,.2); }
+
+  .cards { position: relative; display: grid; gap: 14px; }
+  .card { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 22px; text-decoration: none; transition: transform .3s ease, background .3s; animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+  .card:hover { transform: translateX(-6px); background: var(--surface-strong); }
+  .card .k { color: var(--muted); font-size: .95rem; }
+  .card b { font: 600 1rem/1.2 var(--f-display); color: var(--lime); text-align: right; }
+  .c1 { margin-right: 12%; animation-delay: .1s; } .c2 { margin-left: 8%; animation-delay: .2s; } .c3 { margin-right: 4%; animation-delay: .3s; }
+  .insta { justify-content: center; gap: 10px; margin-left: 20%; font: 600 .98rem/1 var(--f-display); animation-delay: .4s; }
+  @keyframes rise { from { transform: translateY(16px); } to { transform: none; } }
+
+  @media (max-width: 900px) {
+    .inner { grid-template-columns: 1fr; }
+    .c1, .c2, .c3, .insta { margin: 0; }
+    .blob { filter: blur(70px); }
+    .b1 { width: 380px; height: 380px; right: -140px; }
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+import Icon from "./Icon.astro";
+import { site, waLink, instagramLink, services } from "../data/site";
+---
+<section id="contato" class="section" aria-labelledby="contato-title">
+  <div class="container wrap">
+    <div class="left">
+      <span class="eyebrow">Contato</span>
+      <h2 id="contato-title" class="h2">Vamos tirar seu projeto do papel?</h2>
+      <p class="lead">Respondo pessoalmente, normalmente no mesmo dia.</p>
+      <ul class="channels">
+        <li><a href={waLink()} target="_blank" rel="noopener"><span class="ic wa"><Icon name="whatsapp" size={22} /></span><span><small>WhatsApp</small>{site.whatsappDisplay}</span></a></li>
+        <li><a href={instagramLink} target="_blank" rel="noopener"><span class="ic ig"><Icon name="instagram" size={22} /></span><span><small>Instagram</small>@{site.instagram}</span></a></li>
+        <li><a href={`mailto:${site.email}`}><span class="ic em"><Icon name="mail" size={22} /></span><span><small>E-mail</small>{site.email}</span></a></li>
+      </ul>
+    </div>
+
+    <form id="lead-form" class="form glass" novalidate data-wa={site.whatsapp}>
+      <h3>Conte rapidinho sobre o projeto</h3>
+      <p class="hint">Ao enviar, o WhatsApp abre com a mensagem pronta.</p>
+      <div class="field">
+        <label for="lf-nome">Seu nome</label>
+        <input id="lf-nome" name="nome" type="text" autocomplete="name" required placeholder="Ex.: Ana Souza" />
+      </div>
+      <div class="field">
+        <label for="lf-negocio">Nome do negócio</label>
+        <input id="lf-negocio" name="negocio" type="text" autocomplete="organization" placeholder="Ex.: Ateliê Flor" />
+      </div>
+      <div class="field">
+        <label for="lf-tipo">O que você precisa?</label>
+        <select id="lf-tipo" name="tipo" required>
+          <option value="">Escolha uma opção</option>
+          {services.map((s) => <option>{s.title}</option>)}
+          <option>Ainda não sei</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="lf-msg">Mensagem</label>
+        <textarea id="lf-msg" name="mensagem" rows="4" placeholder="Fale sobre o seu negócio e o objetivo do site"></textarea>
+      </div>
+      <p class="err" id="lf-err" role="alert" hidden>Preencha seu nome e escolha o tipo de projeto.</p>
+      <button class="btn btn-primary" type="submit"><Icon name="whatsapp" /> Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("lead-form") as HTMLFormElement | null;
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const nome = String(d.get("nome") || "").trim();
+    const tipo = String(d.get("tipo") || "");
+    const err = document.getElementById("lf-err");
+    if (!nome || !tipo) { if (err) err.hidden = false; return; }
+    if (err) err.hidden = true;
+    const negocio = String(d.get("negocio") || "").trim();
+    const msg = String(d.get("mensagem") || "").trim();
+    const ref = new URLSearchParams(location.search).get("ref");
+    const lines = [
+      `Olá, Luanderson! Meu nome é ${nome}${negocio ? `, do(a) ${negocio}` : ""}.`,
+      `Tenho interesse em: ${tipo}.`,
+      msg && `\n${msg}`,
+      ref && `\n(Vim pelo site: ${ref})`,
+    ].filter(Boolean);
+    window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
+  });
+</script>
+
+<style>
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+  .left { display: grid; gap: 18px; }
+  .channels { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; }
+  .channels a { display: flex; align-items: center; gap: 16px; text-decoration: none; padding: 14px; border-radius: 16px; border: 1px solid var(--line); transition: background .2s, border-color .2s; min-width: 0; }
+  .channels a:hover { background: var(--surface); border-color: rgba(25, 211, 197, .35); }
+  .channels a > span:last-child { display: grid; min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+  .channels small { color: var(--muted); font-size: .8rem; }
+  .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+  .wa { background: rgba(37, 211, 102, .15); color: #25D366; }
+  .ig { background: rgba(255, 126, 107, .15); color: var(--coral); }
+  .em { background: rgba(25, 211, 197, .15); color: var(--teal); }
+
+  .form { padding: clamp(24px, 4vw, 40px); display: grid; gap: 18px; }
+  .form h3 { font-size: 1.35rem; font-weight: 600; }
+  .hint { color: var(--muted); font-size: .9rem; margin-top: -10px; }
+  .field { display: grid; gap: 8px; }
+  label { font-size: .88rem; font-weight: 500; }
+  input, select, textarea {
+    font: inherit; color: var(--fg); background: rgba(0, 0, 0, .25); border: 1px solid var(--line);
+    border-radius: 12px; padding: 14px 16px; width: 100%; transition: border-color .2s, box-shadow .2s;
+  }
+  select option { background: var(--bg-2); }
+  input::placeholder, textarea::placeholder { color: #6E8790; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(25, 211, 197, .2); }
+  textarea { resize: vertical; }
+  .err { color: var(--coral); font-size: .9rem; }
+  .form .btn { justify-self: start; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } .form .btn { justify-self: stretch; } }
+</style>

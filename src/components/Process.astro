@@ -1,0 +1,35 @@
+---
+import { process } from "../data/site";
+---
+<section id="processo" class="section" aria-labelledby="processo-title">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Como funciona</span>
+      <h2 id="processo-title" class="h2">Do primeiro contato ao site no ar</h2>
+      <p class="lead">Um processo simples, com você aprovando cada etapa.</p>
+    </div>
+    <ol class="steps">
+      {process.map((s, i) => (
+        <li class="step">
+          <span class="n">{String(i + 1).padStart(2, "0")}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; position: relative; }
+  .steps::before { content: ""; position: absolute; left: 0; right: 0; top: 22px; height: 1px; background: linear-gradient(90deg, var(--teal), var(--lime), transparent); opacity: .5; }
+  .step { position: relative; display: grid; gap: 10px; align-content: start; padding-right: 8px; }
+  .n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); border: 1px solid var(--teal); color: var(--teal); font: 600 .85rem/1 var(--f-display); font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+  h3 { font-size: 1.15rem; font-weight: 600; }
+  p { color: var(--muted); font-size: .94rem; }
+  @media (max-width: 960px) {
+    .steps { grid-template-columns: 1fr; gap: 28px; }
+    .steps::before { left: 22px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; background: linear-gradient(180deg, var(--teal), var(--lime), transparent); }
+    .step { padding-left: 64px; }
+    .n { position: absolute; left: 0; top: -6px; }
+  }
+</style>

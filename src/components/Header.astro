@@ -1,0 +1,73 @@
+---
+import Icon from "./Icon.astro";
+import { site, waLink } from "../data/site";
+const links = [
+  { href: "/#servicos", label: "Serviços" },
+  { href: "/#projetos", label: "Projetos" },
+  { href: "/#processo", label: "Como funciona" },
+  { href: "/#faq", label: "Dúvidas" },
+  { href: "/#contato", label: "Contato" },
+];
+---
+<header class="hdr">
+  <div class="container bar">
+    <a href="/" class="logo" aria-label={`${site.name} — início`}>
+      <span class="mark" aria-hidden="true">L</span>
+      <span>{site.name}<span class="dot"> Dantas</span></span>
+    </a>
+    <nav id="menu" class="nav" aria-label="Principal">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a class="btn btn-primary nav-cta" href={waLink()} target="_blank" rel="noopener">Orçamento grátis</a>
+    </nav>
+    <button class="toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+      <span class="i-open"><Icon name="menu" size={24} /></span>
+      <span class="i-close"><Icon name="close" size={24} /></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>(".toggle");
+  const hdr = document.querySelector<HTMLElement>(".hdr");
+  btn?.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!open));
+    btn.setAttribute("aria-label", open ? "Abrir menu" : "Fechar menu");
+    hdr?.classList.toggle("open", !open);
+  });
+  document.querySelectorAll(".nav a").forEach((a) =>
+    a.addEventListener("click", () => {
+      hdr?.classList.remove("open");
+      btn?.setAttribute("aria-expanded", "false");
+    })
+  );
+  const onScroll = () => hdr?.classList.toggle("scrolled", window.scrollY > 12);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+</script>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; padding-top: env(safe-area-inset-top, 0px); transition: background .25s, border-color .25s; border-bottom: 1px solid transparent; }
+  .hdr.scrolled, .hdr.open { background: rgba(7, 16, 24, .78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom-color: var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 72px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 1.1rem/1 var(--f-display); }
+  .mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--grad); color: #04130F; font-weight: 700; }
+  .dot { color: var(--muted); font-weight: 500; }
+  .nav { display: flex; align-items: center; gap: 28px; }
+  .nav a:not(.btn) { text-decoration: none; color: var(--muted); font-weight: 500; font-size: .95rem; transition: color .2s; }
+  .nav a:not(.btn):hover { color: var(--fg); }
+  .nav-cta { padding: 12px 18px; font-size: .9rem; }
+  .toggle { display: none; background: var(--surface); border: 1px solid var(--line); color: var(--fg); width: 44px; height: 44px; border-radius: 12px; cursor: pointer; place-items: center; }
+  .i-close { display: none; }
+  .open .i-open { display: none; } .open .i-close { display: inline; }
+
+  @media (max-width: 900px) {
+    .toggle { display: grid; }
+    .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 4px;
+      padding: 12px max(20px, env(safe-area-inset-right, 0px)) 24px max(20px, env(safe-area-inset-left, 0px));
+      background: rgba(7, 16, 24, .96); border-bottom: 1px solid var(--line); }
+    .open .nav { display: flex; }
+    .nav a:not(.btn) { padding: 14px 4px; font-size: 1.05rem; border-bottom: 1px solid var(--line); }
+    .nav-cta { margin-top: 12px; padding: 16px; }
+  }
+</style>

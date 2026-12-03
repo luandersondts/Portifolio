@@ -1,0 +1,32 @@
+---
+import Icon from "./Icon.astro";
+import { faq } from "../data/site";
+---
+<section id="faq" class="section" aria-labelledby="faq-title">
+  <div class="container wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Dúvidas frequentes</span>
+      <h2 id="faq-title" class="h2">Perguntas que sempre aparecem</h2>
+      <p class="lead">Não encontrou a sua? Me chame no WhatsApp.</p>
+    </div>
+    <div class="list">
+      {faq.map((f, i) => (
+        <details class="item" open={i === 0}>
+          <summary><span>{f.q}</span><Icon name="plus" size={20} /></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+  .list { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .item { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; font: 600 1.06rem/1.35 var(--f-display); }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { flex: none; color: var(--teal); transition: transform .25s; }
+  .item[open] summary :global(svg) { transform: rotate(45deg); }
+  .item p { color: var(--muted); padding: 0 40px 22px 0; max-width: 62ch; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
+</style>
